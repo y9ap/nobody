@@ -1,0 +1,76 @@
+@font-face { font-family: Geist; src: url(fonts/geist.woff2); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Martian; src: url(fonts/martian.woff2); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap }
+:root { color-scheme: dark; --text: #f1f1ee; --soft: #a3a39e; --faint: #7a7a75; --lift: #0c0c0d; --lift2: #161617; --lift3: #242426; --hot: #ff4f2e; --mono: Martian, Consolas, monospace; --out: cubic-bezier(.2, .8, .2, 1); --spring: linear(0, .32 7%, .74 16%, 1.02 26%, 1.08 33%, 1.05 43%, .995 62%, 1) }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 90px }
+body { background: #000; color: var(--text); font: 400 18px/1.55 Geist, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px }
+main, .top, footer { width: min(1080px, 100% - 48px); margin-inline: auto }
+.top { display: flex; align-items: center; justify-content: space-between; height: 80px }
+.top nav { display: flex; align-items: center; gap: 28px; font-size: 15px }
+.top nav a:not(.btn) { color: var(--soft); text-decoration: none; transition: color .15s }
+.top nav a:not(.btn):hover { color: var(--text) }
+.brand { display: flex; align-items: center; gap: 11px; font: 600 16px var(--mono); letter-spacing: -.03em; text-decoration: none }
+.mark { width: 24px; height: 24px; fill: currentColor }
+.mark rect { animation: blink 1.15s steps(1) infinite }
+@keyframes blink { 55% { opacity: 0 } }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--lift2); color: var(--text); font: 500 16px Geist, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .15s, transform .45s var(--spring) }
+.btn:hover { background: var(--lift3); transform: translateY(-2px) }
+.btn:active { transform: scale(.95); transition-duration: .08s }
+.btn.main { background: var(--text); color: #000 }
+.btn.main:hover { background: #fff }
+.btn.hot { background: var(--hot); color: #000 }
+.btn.small { height: 38px; padding: 0 16px; font-size: 15px; border-radius: 11px }
+.acts { display: flex; flex-wrap: wrap; gap: 10px }
+h1 { font-size: clamp(48px, 10vw, 124px); line-height: .92; font-weight: 600; letter-spacing: -.065em; margin: clamp(48px, 9vh, 110px) 0 30px -.04em }
+h1 .name { font: 700 .9em/1 var(--mono); letter-spacing: -.09em; position: relative; display: inline-block; white-space: nowrap }
+.name::after { content: ''; position: absolute; inset: .06em -.04em -.06em -.02em; background: var(--text); transform-origin: right; animation: reveal .9s .35s var(--out) both }
+@keyframes reveal { to { transform: scaleX(0) } }
+.lead { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; color: var(--soft); max-width: 36ch; margin-bottom: 34px; text-wrap: pretty }
+#facts { width: 100%; margin: 72px 0 0; border-collapse: collapse; font: 400 14px/1.5 var(--mono); font-stretch: 87% }
+#facts caption { text-align: left; font: 400 17px Geist, sans-serif; color: var(--soft); padding-bottom: 20px }
+#facts th { width: 170px; text-align: left; font: 400 16px Geist, sans-serif; color: var(--faint); vertical-align: top; padding: 7px 0 }
+#facts td { padding: 7px 0; overflow-wrap: anywhere }
+.fact { position: relative; display: inline-block; transition: color 0s .3s }
+.fact::after { content: ''; position: absolute; inset: 0 -3px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--out) var(--d) }
+.hidden .fact::after { transform: scaleX(1) }
+.shot { margin: clamp(90px, 14vw, 170px) 0 }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px #232325 }
+section h2 { font-size: clamp(34px, 5vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -.05em; margin-bottom: 34px; text-wrap: balance }
+main > section + section { margin-top: clamp(90px, 14vw, 170px) }
+.split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: start }
+.split p, .burning p, .get p, .plain { color: var(--soft); max-width: 52ch }
+.tabs { list-style: none; display: grid; gap: 6px }
+.tabs li { display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 20px; border-radius: 15px; background: var(--lift2); animation: arrive .6s var(--spring) both }
+.tabs li.out { animation: leave .25s ease-in forwards }
+.tabs span { font: 400 13px var(--mono); color: var(--faint) }
+@keyframes arrive { from { opacity: 0; transform: translateX(-34px) scale(.93) } }
+@keyframes leave { to { opacity: 0; transform: translateX(34px) scale(.93) } }
+.rows { display: grid; gap: 26px }
+.rows div { display: grid; grid-template-columns: 220px 1fr; gap: 24px }
+.rows dt { font-size: 22px; font-weight: 500; letter-spacing: -.025em; line-height: 1.3 }
+.rows dd { color: var(--soft); max-width: 56ch }
+.rows .hot { color: var(--hot) }
+.burning .btn { margin-top: 28px }
+.plain { display: grid; gap: 18px }
+.get p { margin-bottom: 28px }
+footer { margin-top: 150px; padding: 34px 0 60px; color: var(--faint); font-size: 15px }
+#fire { position: fixed; inset: 0; z-index: 9; overflow: hidden }
+#fire i { position: absolute; left: 0; width: 100%; background: var(--c); transform: scaleX(0); transform-origin: left; animation: cross .36s var(--out) var(--d) forwards }
+#fire.dark { background: #000; transition: opacity .4s }
+#fire.dark i { animation: uncross .3s cubic-bezier(.7, 0, .8, .3) var(--e) forwards }
+#fire .mark { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px; opacity: 0 }
+#fire.dark .mark { opacity: 1; transition: opacity .3s .3s }
+#fire.gone { opacity: 0 }
+@keyframes cross { to { transform: scaleX(1) } }
+@keyframes uncross { from { transform: scaleX(1); transform-origin: right } to { transform: scaleX(0); transform-origin: right } }
+@media (max-width: 720px) {
+  body { font-size: 17px }
+  .top nav a:not(.btn) { display: none }
+  .split { grid-template-columns: 1fr; gap: 34px }
+  .rows div { grid-template-columns: 1fr; gap: 4px }
+  #facts th { width: 104px; padding-right: 12px; font-size: 15px }
+  #facts { font-size: 12px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important } }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>nobody, a browser with nobody in it</title>
+<meta name="description" content="A black, quiet Windows browser for developers and security people. Tor by default, every tab a different person, nothing remembered.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="2" width="9" height="9"/><path d="M2 22v-1.5a7 7 0 0 1 7-7h6a7 7 0 0 1 7 7V22z"/></svg>nobody</a>
+  <nav><a href="#inside">Inside</a><a href="#limits">Limits</a><a href="https://github.com/y9ap/nobody">Source</a><a class="btn small" href="#get">Download</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Browse as <span class="name">nobody</span></h1>
+    <p class="lead">A Windows browser for developers and security people. Tor by default, every tab a different person, nothing remembered.</p>
+    <div class="acts"><a class="btn main" href="https://github.com/y9ap/nobody/releases/latest/download/nobody-setup.exe">Download for Windows</a><button class="btn" id="hide" type="button" aria-pressed="false">Hide me</button></div>
+    <table id="facts">
+      <caption>What this page just read from your browser. It stays in this tab.</caption>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <figure class="shot"><img src="shots/route.png" width="1280" height="752" alt="The route menu in nobody, showing tor selected and the three relays in use" loading="lazy"></figure>
+
+  <section id="inside">
+    <h2>Every tab is somebody else</h2>
+    <div class="split">
+      <p>A new tab gets its own cookies, storage, cache, fingerprint noise and way into tor. Links you open from it stay with it, so sign-ins still work. Two tabs on the same site look like two strangers.</p>
+      <ul class="tabs" id="people" aria-label="Example tabs"></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three ways out</h2>
+    <dl class="rows">
+      <div><dt>Tor</dt><dd>Bundled and signed by the Tor Project. Pages wait until it's ready, and names are never looked up outside it.</dd></div>
+      <div><dt>My proxy</dt><dd>Point it at Burp, mitmproxy or an ssh tunnel. Localhost goes through too.</dd></div>
+      <div><dt class="hot">Direct</dt><dd>Fast, with encrypted DNS. The toolbar says Exposed the whole time, because you are.</dd></div>
+    </dl>
+  </section>
+
+  <figure class="shot"><img src="shots/tools.png" width="1280" height="752" alt="The traffic panel in nobody next to a web page" loading="lazy"></figure>
+
+  <section>
+    <h2>The tools are already open</h2>
+    <dl class="rows">
+      <div><dt>Traffic</dt><dd>Every request from every tab, with headers. Blocked ones are struck out.</dd></div>
+      <div><dt>Repeater</dt><dd>Take any request, change it, send it again as that tab.</dd></div>
+      <div><dt>Site</dt><dd>Missing security headers, what the server gives away, and a cookie editor.</dd></div>
+      <div><dt>Toolkit</dt><dd>Base64, hex, URL, HTML, JWT, hashes and timestamps, all offline.</dd></div>
+      <div><dt>Devtools</dt><dd>The full Chromium set, docked beside the page.</dd></div>
+    </dl>
+  </section>
+
+  <section class="burning">
+    <h2>Then burn it</h2>
+    <p>Ctrl Shift X closes every tab, wipes every identity and asks tor for new circuits.</p>
+    <button class="btn hot" id="burn" type="button">Burn this page</button>
+  </section>
+
+  <section id="limits">
+    <h2>What it won't do</h2>
+    <div class="plain">
+      <p>No browser makes you fully anonymous. Sign in somewhere and that site knows you, whatever the route.</p>
+      <p>nobody is built on Chromium, so it doesn't blend in with Tor Browser users, and sites can still measure your fonts and window size. If someone powerful is after you, use Tor Browser.</p>
+      <p>Chrome extensions and Netflix don't work.</p>
+    </div>
+  </section>
+
+  <section id="get" class="get">
+    <h2>Free. No account.</h2>
+    <p>Windows 10 and 11, 64-bit. The files aren't code signed yet, so Windows will warn you the first time. Check them against <a href="https://github.com/y9ap/nobody/releases/latest/download/SHA256SUMS.txt">the checksums</a>.</p>
+    <div class="acts"><a class="btn main" href="https://github.com/y9ap/nobody/releases/latest/download/nobody-setup.exe">Installer</a><a class="btn" href="https://github.com/y9ap/nobody/releases/latest/download/nobody-portable.exe">Portable</a></div>
+  </section>
+</main>
+<footer>Made by yap. This site sets no cookies and loads nothing from anyone else. Not affiliated with the Tor Project.</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+@font-face { font-family: Geist; src: url(fonts/geist.woff2); font-weight: 100 900 }
+@font-face { font-family: Martian; src: url(fonts/martian.woff2); font-weight: 100 800; font-stretch: 75% 112.5% }
+:root {
+  color-scheme: dark;
+  --bg: #000; --lift: #0c0c0d; --lift2: #151516; --lift3: #202022; --edge: #232325;
+  --text: #f1f1ee; --soft: #a3a39e; --faint: #72726d; --hot: #ff4f2e;
+  --mono: Martian, Consolas, monospace; --sans: Geist, 'Segoe UI', sans-serif;
+  --spring: linear(0, .32 7%, .74 16%, 1.02 26%, 1.08 33%, 1.05 43%, .995 62%, 1); --out: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden }
+body { font: 400 13px/1.45 var(--sans); color: var(--text); user-select: none; cursor: default; -webkit-font-smoothing: antialiased }
+button, input, textarea, select { font: inherit; color: inherit; border: 0; background: none; outline: none }
+button { cursor: default; padding: 0 }
+[hidden] { display: none !important }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 1px }
+input:focus-visible, textarea:focus-visible { outline: none }
+.mono { font-family: var(--mono); font-size: 11px; font-stretch: 85% }
+.icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.mark { fill: currentColor; flex: none }
+.mark rect { animation: blink 1.15s steps(1) infinite }
+@keyframes blink { 55% { opacity: 0 } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 10px; background: var(--lift2); font-weight: 500; white-space: nowrap; transition: background .15s, transform .35s var(--spring), color .15s }
+.btn:hover { background: var(--lift3) }
+.btn:active { transform: scale(.95); transition-duration: .08s }
+.btn.main { background: var(--text); color: #000 }
+.btn.main:hover { background: #fff }
+.btn.hot { background: var(--hot); color: #000 }
+.btn:disabled { opacity: .45 }
+.field { width: 100%; height: 36px; padding: 0 12px; border-radius: 10px; background: var(--lift2); user-select: text; transition: box-shadow .15s }
+textarea.field { height: auto; padding: 10px 12px; resize: vertical; line-height: 1.6 }
+.field:focus { box-shadow: 0 0 0 1.5px var(--faint) }
+.field::placeholder { color: var(--faint) }
+.redact { position: relative; display: inline-block }
+.redact::after { content: ''; position: absolute; inset: 0 -2px; background: var(--text); transform-origin: left; animation: redact .5s var(--out) both; animation-delay: var(--d, 0s) }
+@keyframes redact { from { transform: scaleX(0) } }
+::-webkit-scrollbar { width: 10px; height: 10px }
+::-webkit-scrollbar-thumb { background: var(--lift3); border: 3px solid transparent; background-clip: content-box; border-radius: 9px }
+::-webkit-scrollbar-corner { background: transparent }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } }

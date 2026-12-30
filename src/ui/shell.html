@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>nobody</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<aside id="side">
+  <header id="brand"></header>
+  <button id="new" class="row" title="New tab (Ctrl+T)"></button>
+  <nav id="tabs" aria-label="Tabs"></nav>
+  <div id="downloads"></div>
+  <footer id="foot"></footer>
+</aside>
+<header id="bar">
+  <div class="cluster" id="nav"></div>
+  <div id="address"></div>
+  <form id="find" hidden></form>
+  <div class="cluster" id="actions"></div>
+</header>
+<section id="strip" aria-live="polite"></section>
+<main id="stage"></main>
+<aside id="panel" aria-label="Tools"></aside>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="shell.js"></script>
+</body>
+</html>

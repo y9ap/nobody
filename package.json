@@ -1,0 +1,80 @@
+{
+  "name": "nobody",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "dependencies": {
+    "@ghostery/adblocker": "^2.20.3",
+    "tldts": "^7.6.10"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/martian-mono": "^6.0.2",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "description": "A browser with nobody in it",
+  "author": "yap",
+  "homepage": "https://github.com/y9ap/nobody",
+  "scripts": {
+    "setup": "node scripts/fetch-tor.mjs && node scripts/build-filters.mjs",
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.y9ap.nobody",
+    "productName": "nobody",
+    "copyright": "yap",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "NOTICE.md",
+      "!node_modules/**/*.{map,d.ts,md}",
+      "!node_modules/**/{commonjs,umd}/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/tor",
+        "to": "tor",
+        "filter": [
+          "**/*",
+          "!tor/tor-gencert.exe"
+        ]
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": true,
+      "artifactName": "nobody-setup.exe"
+    },
+    "portable": {
+      "artifactName": "nobody-portable.exe"
+    }
+  }
+}

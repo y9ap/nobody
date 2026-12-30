@@ -1,0 +1,69 @@
+body { background: transparent }
+#veil { position: fixed; inset: 0; background: rgb(0 0 0 / .55); opacity: 0; transition: opacity .16s }
+.up #veil { opacity: 1 }
+.light #veil { background: transparent }
+.card { position: fixed; background: #0e0e0f; border-radius: 18px; box-shadow: 0 0 0 1px var(--edge), 0 24px 70px rgb(0 0 0 / .75); overflow: hidden; animation: pop .36s var(--spring); transform-origin: var(--from, top) }
+.closing .card { animation: shut .13s ease-in forwards }
+.closing #veil { opacity: 0 }
+@keyframes pop { from { opacity: 0; transform: scale(.93) translateY(-10px) } }
+@keyframes shut { to { opacity: 0; transform: scale(.96) translateY(-6px) } }
+
+.palette { left: 50%; top: 14vh; width: min(660px, 100vw - 40px); margin-left: calc(min(660px, 100vw - 40px) / -2) }
+.palette .top { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 20px; color: var(--faint) }
+.palette input { flex: 1; min-width: 0; font-size: 17px; color: var(--text); user-select: text }
+.palette input::placeholder { color: var(--faint) }
+.hits { padding: 0 8px 8px; max-height: 52vh; overflow: hidden auto; position: relative }
+.hits:empty { display: none }
+.hit { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 42px; padding: 0 12px; border-radius: 11px; text-align: left; color: var(--soft) }
+.hit.on { background: var(--lift3); color: var(--text) }
+.hit span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.hit .sub { flex: 1; color: var(--faint) }
+.hit kbd { font: 400 10px var(--mono); color: var(--faint); white-space: nowrap }
+
+.pop { top: 50px; width: 340px; padding: 18px; --from: top right; display: flex; flex-direction: column; gap: 14px }
+.pop h2, .settings h2 { font-size: 16px; font-weight: 600; letter-spacing: -.015em }
+.pop p, .settings p { color: var(--soft) }
+.big { font: 700 44px/1 var(--mono); letter-spacing: -.06em }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; text-align: left; min-height: 34px }
+.switch small { display: block; color: var(--faint) }
+.knob { width: 40px; height: 24px; border-radius: 8px; background: var(--lift3); padding: 4px; flex: none; transition: background .2s }
+.knob i { display: block; width: 16px; height: 16px; border-radius: 4px; background: var(--faint); transition: transform .4s var(--spring), background .2s }
+.knob.on { background: var(--text) }
+.knob.on i { transform: translateX(16px); background: #000 }
+.hosts { max-height: 210px; overflow: hidden auto; color: var(--soft); display: grid; gap: 5px }
+.hosts div { display: flex; justify-content: space-between; gap: 10px }
+.hosts span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.hosts span:last-child { color: var(--faint) }
+.route { display: grid; grid-template-columns: 16px 1fr; gap: 1px 12px; width: 100%; padding: 11px 12px; border-radius: 12px; text-align: left; transition: background .15s, transform .4s var(--spring) }
+.route:hover { background: var(--lift2) }
+.route:active { transform: scale(.97) }
+.route small { grid-column: 2; color: var(--faint) }
+.route .icon { margin-top: 1px }
+.route i { width: 12px; height: 12px; margin: 3px 2px; border-radius: 4px; background: var(--lift3); transition: background .2s }
+.route.on { background: var(--lift2) }
+.route.on i { background: var(--text) }
+.route.on.bare i { background: var(--hot) }
+.routes { margin: 0 -8px; display: grid; gap: 3px }
+.hops { display: grid; gap: 0; color: var(--soft) }
+.hops div { display: flex; align-items: center; gap: 12px; height: 28px; animation: pop .4s var(--spring) both; animation-delay: calc(var(--i) * 60ms) }
+.hops div::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--text); box-shadow: 0 14px 0 -3px var(--faint) }
+.hops div:last-child::before { box-shadow: none }
+.hops em { margin-left: auto; font-style: normal; color: var(--faint) }
+
+.settings { left: 50%; top: 50%; width: min(600px, 100vw - 40px); max-height: min(720px, 100vh - 60px); translate: -50% -50%; overflow: hidden auto; padding: 26px 28px; display: grid; gap: 24px; --from: center }
+.settings section { display: grid; gap: 10px }
+.settings .field { background: var(--lift2) }
+.pick { display: flex; flex-wrap: wrap; gap: 6px }
+.pair { display: flex; gap: 8px; align-items: center }
+.settings .hint { color: var(--faint); font-size: 12px }
+
+.burn { position: fixed; inset: 0; background: transparent; overflow: hidden }
+.burn i { position: absolute; left: 0; width: 100%; background: var(--c); transform: scaleX(0); transform-origin: left; animation: cross .34s var(--out) var(--d) forwards }
+.burn.dark i { animation: uncross .3s cubic-bezier(.7, 0, .8, .3) var(--e) forwards }
+.burn.dark { background: #000 }
+.burn .mark { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px; color: var(--text); opacity: 0 }
+.burn.dark .mark { animation: ghost 1.2s .28s both }
+.burn.dark.done { opacity: 0; transition: opacity .3s }
+@keyframes cross { to { transform: scaleX(1) } }
+@keyframes uncross { from { transform: scaleX(1); transform-origin: right } to { transform: scaleX(0); transform-origin: right } }
+@keyframes ghost { 0% { opacity: 0; transform: scale(.6) } 25% { opacity: 1; transform: none } 80% { opacity: 1 } 100% { opacity: 0; transform: scale(1.08) } }
